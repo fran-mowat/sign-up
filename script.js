@@ -1,6 +1,3 @@
-//let form = document.querySelector("form");
-//console.log(form.checkValidity());
-
 let checkInputValidity = (e) => {
     let input = e.target; 
     let errorMessage = input.nextElementSibling;
@@ -50,13 +47,13 @@ let checkPasswordValidity = (e) => {
 
     let errorMessage = input.nextElementSibling;
 
-    if (input.value.length < 8) {
-        errorMessage.textContent = "Your password must contain at least 8 characters.";
-        input.style.border = "1px solid #ff3f3f";
-    } else if (input.value.length == 0) {
+    if (input.value.length === 0) {
         errorMessage.textContent = "* This field is required.";
         input.style.border = "1px solid #ff3f3f";
-    } else if (! input.checkValidity()){
+    } else if (input.value.length < 8) {
+        errorMessage.textContent = "Your password must contain at least 8 characters.";
+        input.style.border = "1px solid #ff3f3f";
+    } else if (!input.checkValidity()){
         errorMessage.textContent = "Please enter a valid password.";
         input.style.border = "1px solid #ff3f3f";
     } else {
@@ -65,39 +62,58 @@ let checkPasswordValidity = (e) => {
     }
 }
 
-let checkPasswordConfirmationValidity = () => {
-    let passwordMatch = document.getElementById("confirm-password");
-    let password = document.getElementById("password");
+const checkPasswordConfirmationValidity = () => {
+    const errorMessage = passwordConfirmation.nextElementSibling;
 
-    password.addEventListener("keyup", checkPasswordConfirmationValidity);
-
-    let errorMessage = passwordMatch.nextElementSibling;
-
-    if (passwordMatch.value == password.value){
-        checkPasswordValidity();
-    } else {
+    if (passwordConfirmation.value !== password.value){
         errorMessage.textContent = "Passwords entered do not match.";
-        passwordMatch.style.border = "1px solid #ff3f3f";
+        passwordConfirmation.style.border = "1px solid #ff3f3f";
+        passwordConfirmation.setCustomValidity("Passwords do not match.");
+    } else {
+        errorMessage.textContent = "";
+        passwordConfirmation.style.border = "1px solid #E5E7EB";
+        passwordConfirmation.setCustomValidity("");
     }
 }
 
-let firstName = document.getElementById("name");
-firstName.addEventListener("keyup", checkInputValidity);
+const validateForm = (e) => {
+    e.preventDefault(); 
+    
+    // Check that all HTML validation rules are satisfied
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
 
-let surname = document.getElementById("surname");
-surname.addEventListener("keyup", checkInputValidity);
+    // Check that the passwords match
+    if (password.value !== passwordConfirmation.value) {
+        checkPasswordConfirmationValidity();
+        passwordConfirmation.focus();
+        return;
+    }
 
-let email = document.getElementById("email");
-email.addEventListener("keyup", checkInputValidity);
+    // All validation passed - navigate to success page
+    window.location.href = "./success.html";
+}
 
-let phone = document.getElementById("phone");
-phone.addEventListener("keyup", checkPhoneValidity);
+const firstName = document.getElementById("name");
+firstName.addEventListener("input", checkInputValidity);
 
-let password = document.getElementById("password");
-password.addEventListener("keyup", checkPasswordValidity);
+const surname = document.getElementById("surname");
+surname.addEventListener("input", checkInputValidity);
 
-let passwordConfirmation = document.getElementById("confirm-password");
-passwordConfirmation.addEventListener("keyup", checkPasswordConfirmationValidity);
+const email = document.getElementById("email");
+email.addEventListener("input", checkInputValidity);
 
-//let submitButton = document.querySelector("button");
-//submitButton.addEventListener("click", validateAllData);
+const phone = document.getElementById("phone");
+phone.addEventListener("input", checkPhoneValidity);
+
+const password = document.getElementById("password");
+password.addEventListener("input", checkPasswordValidity);
+password.addEventListener("input", checkPasswordConfirmationValidity);
+
+const passwordConfirmation = document.getElementById("confirm-password");
+passwordConfirmation.addEventListener("input", checkPasswordConfirmationValidity);
+
+const form = document.getElementById("form");
+form.addEventListener("submit", validateForm);
