@@ -54,7 +54,7 @@ let checkPasswordValidity = (e) => {
         errorMessage.textContent = "Your password must contain at least 8 characters.";
         input.style.border = "1px solid #ff3f3f";
     } else if (!input.checkValidity()){
-        errorMessage.textContent = "Please enter a valid password.";
+        errorMessage.textContent = "Password must contain 1 uppercase character, 1 lowercase character, 1 number and 1 symbol.";
         input.style.border = "1px solid #ff3f3f";
     } else {
         errorMessage.textContent = "";

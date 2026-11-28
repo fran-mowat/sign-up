@@ -86,8 +86,8 @@
 #form-section form{
     display: grid;
     grid-template-columns: auto;
-    width: max-content;
-    margin: auto;
+    width: fit-content;
+    margin-bottom: 20px;
 }
 
 @media screen and (min-width: 768px){
@@ -95,7 +95,6 @@
         grid-template-columns: 50% 50%;
         row-gap: 20px;
         width: 650px;
-        margin: auto;
     }
 }
 
@@ -134,7 +133,7 @@
 
 #form-section form .input-container .error-message{
     font-size: 12px;
-    height: 15px;
+    min-height: 15px;
 }
 
 #form-section form .input-container input:invalid+.error-message{
